@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法律と規制：労働組合 ― 団体交渉の経済学 丸わかり | 労働経済論 第13回</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  chtml: { scale: 1.05 }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+:root {
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-2: #0e7490;
+  --accent-3: #b45309;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --line: #e5e7eb;
+  --line-soft: #f1f1ec;
+  --highlight: #fef3c7;
+  --good: #047857;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--ink-soft);
+  background: var(--bg);
+  line-height: 1.75;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+@media (max-width: 620px) { .page { padding: 20px 14px 60px; } }
+
+.cover {
+  border-left: 6px solid var(--accent);
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fc 100%);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  margin-bottom: 24px;
+}
+.cover .eyebrow { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; margin-bottom: 6px; }
+.cover h1 { font-size: 28px; font-weight: 900; color: var(--accent); margin: 0 0 6px; line-height: 1.3; letter-spacing: .02em; }
+.cover .sub { font-size: 14px; color: var(--muted); }
+
+section { margin: 40px 0; }
+.section-title {
+  font-size: 22px; font-weight: 900; color: var(--ink);
+  margin: 0 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+  display: flex; align-items: center; gap: 10px;
+  line-height: 1.3; letter-spacing: .02em;
+}
+h3 { font-size: 17px; font-weight: 700; color: var(--accent); margin: 28px 0 10px; line-height: 1.3; }
+h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+p { margin: 10px 0; font-size: 15px; }
+strong { color: var(--ink); }
+ul, ol { padding-left: 20px; }
+li { margin: 4px 0; font-size: 15px; }
+
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 56px; height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: white;
+}
+.step-badge.intro   { background: var(--accent); }
+.step-badge.summary { background: var(--accent); }
+.step-badge.s-case  { background: var(--accent-2); }
+.step-badge.s-inst  { background: var(--accent-3); }
+.step-badge.s-role  { background: var(--accent-2); }
+.step-badge.s-homo  { background: var(--accent-3); }
+.step-badge.s-model { background: var(--accent-2); }
+.step-badge.s-cond  { background: var(--accent-3); }
+.step-badge.s-ushop { background: var(--accent-2); }
+.step-badge.s-adv   { background: var(--accent-3); }
+
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 8px; }
+@media (max-width: 620px) { .toc { grid-template-columns: 1fr; } }
+.toc a {
+  display: block; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px;
+  text-decoration: none; color: var(--ink); transition: all .15s;
+}
+.toc a:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30, 58, 138, .08); border-color: #c7d2fe; }
+.toc .num { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .2em; }
+.toc .ttl { font-size: 15px; font-weight: 700; color: var(--accent); margin: 4px 0 2px; }
+.toc .desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+.callout { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; }
+.callout.step2 { background: #fff7ed; border-left-color: var(--accent-3); }
+.callout.intro { background: #eef2ff; border-left-color: var(--accent); }
+.callout p { margin: 6px 0; font-size: 14.5px; }
+.callout ul { margin: 6px 0; }
+
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 14px 0; }
+.note .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #92400e; margin-right: 8px; }
+.note p { margin: 4px 0; }
+
+.math-block { background: #f8f8f3; border: 1px dashed #d6d3c7; border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 16px; overflow-x: auto; }
+
+.discuss { background: #ecfeff; border-left: 4px solid var(--accent-2); border-radius: 4px 12px 12px 4px; padding: 14px 18px; margin: 18px 0; }
+.discuss-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.discuss-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #fff; background: var(--accent-2); padding: 3px 10px; border-radius: 999px; }
+.discuss-time { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.discuss-q { font-size: 15px; font-weight: 700; color: var(--ink); margin: 4px 0; line-height: 1.7; }
+.discuss-hint { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; }
+.discuss-hint details { margin-top: 6px; }
+.discuss-hint summary { cursor: pointer; font-weight: 700; color: var(--accent-2); font-size: 13px; }
+.discuss-hint summary:hover { color: var(--accent); }
+.discuss-hint .body { padding: 8px 0 0; font-size: 13.5px; }
+
+.answer-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+.answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.answer-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+.answer-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--accent-3); letter-spacing: .06em; }
+.answer-q { font-size: 14px; color: var(--ink); margin: 4px 0 8px; line-height: 1.7; font-weight: 500; }
+textarea.answer-input {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid #e5d99c; border-radius: 8px; background: #fffef9;
+  font-family: inherit; font-size: 14px; color: var(--ink); resize: vertical; line-height: 1.6;
+}
+textarea.answer-input:focus { outline: none; border-color: var(--accent-3); background: #ffffff; }
+.answer-save { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.answer-save.saved { color: var(--good); font-weight: 700; }
+
+.graph-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.graph-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+canvas { display: block; width: 100%; height: 300px; background: #fff; touch-action: none; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 14px; padding: 12px 14px; background: #fafaf7; border-radius: 10px; }
+.control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+.control label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: center; }
+.control input[type=range] { width: 100%; accent-color: var(--accent); }
+.mode-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.mode-switch label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
+}
+.mode-switch label:has(input:checked) { border-color: var(--accent); color: var(--accent); background: #eef2ff; }
+.mode-switch input { accent-color: var(--accent); margin: 0; }
+.readout { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); background: #f5f5ef; border-radius: 6px; padding: 2px 7px; display: inline-block; }
+.readout-panel { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 14px; margin-top: 10px; background: #f8fafc; border-radius: 10px; font-size: 13px; }
+.readout-panel .item { display: inline-flex; gap: 6px; align-items: center; }
+.readout-panel .k { font-weight: 700; color: var(--ink-soft); }
+.readout-panel .v { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+
+.verdict { margin-top: 12px; padding: 12px 14px; background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 10px; font-size: 14px; line-height: 1.7; }
+.verdict strong { color: var(--accent); }
+.verdict .ok { color: var(--good); font-weight: 700; }
+.verdict .ng { color: var(--danger); font-weight: 700; }
+.verdict.bad { background: #fef2f2; border-color: #fecaca; }
+.verdict.good { background: #ecfdf5; border-color: #a7f3d0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.legend .sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: center; }
+th { background: #f5f5ef; font-weight: 700; }
+td.lead { text-align: left; font-weight: 700; color: var(--ink); }
+td.left { text-align: left; }
+td.highlight { background: var(--highlight); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+.static-graph { background: #fcfcfa; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.static-graph svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.caption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.goal-list { list-style: none; padding: 0; margin: 12px 0; }
+.goal-list li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.goal-list li .gnum {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: #fff; background: var(--accent); padding: 2px 8px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split { grid-template-columns: 1fr; } }
+.split .card { margin: 0; }
+.split .card h4 { margin-top: 0; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+@media (max-width: 620px) { .split3 { grid-template-columns: 1fr; } }
+.split3 .card { margin: 0; }
+.split3 .card h4 { margin-top: 0; }
+
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (max-width: 620px) { .kv-grid { grid-template-columns: 1fr; } }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.kv .big { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; color: var(--accent-2); }
+.kv .lbl { font-size: 12.5px; color: var(--muted); }
+
+.fill { display: inline-block; min-width: 60px; border-bottom: 1.5px solid var(--accent-3); text-align: center; color: var(--accent-3); font-weight: 700; padding: 0 4px; }
+
+.quote { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; color: var(--ink); }
+.quote .src { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+a.inline-link { color: var(--accent-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="eyebrow">労働経済論 第13回 補助教材</div>
+  <h1>法律と規制：労働組合 ― 団体交渉の経済学 丸わかり</h1>
+  <div class="sub">労働組合はなぜ生まれ、なぜ縮小しているのか ― 「労使の対立」だけでなく「労働者どうしの利害の違い」に注目して、組合が成立する条件を理論モデルで解き明かす</div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <a href="#intro">
+    <div class="num">00 / INTRO</div>
+    <div class="ttl">前回の復習と本日のゴール</div>
+    <div class="desc">最低賃金（価格規制）から労働組合（団体交渉）へ</div>
+  </a>
+  <a href="#case">
+    <div class="num">01 / 導入</div>
+    <div class="ttl">1人で交渉するか、みんなで交渉するか</div>
+    <div class="desc">X社の賃上げ交渉 ― 個別交渉と集団交渉の違い</div>
+  </a>
+  <a href="#inst">
+    <div class="num">02 / 制度</div>
+    <div class="ttl">日本の労働組合と組織率</div>
+    <div class="desc">憲法28条・労組法／組合の種類／組織率16.1%の現実</div>
+  </a>
+  <a href="#role">
+    <div class="num">03 / 役割</div>
+    <div class="ttl">労働組合の光と影</div>
+    <div class="desc">voice による効率改善／レントシーキング／実証結果</div>
+  </a>
+  <a href="#homo">
+    <div class="num">04 / 同質的</div>
+    <div class="ttl">労働者が同質的な場合</div>
+    <div class="desc">競争市場ではカルテル、買手独占では救世主</div>
+  </a>
+  <a href="#model">
+    <div class="num">05 / モデル</div>
+    <div class="ttl">多様性がある場合の基本モデル</div>
+    <div class="desc">生産性が異なる2人の労働者／個別交渉 vs 団体交渉</div>
+  </a>
+  <a href="#cond">
+    <div class="num">06 / 条件</div>
+    <div class="ttl">組合形成の条件と強制加入</div>
+    <div class="desc">組合ができる領域を図で確かめる／強制加入の効果</div>
+  </a>
+  <a href="#ushop">
+    <div class="num">07 / ユニオンショップ</div>
+    <div class="ttl">ユニオンショップ制の経済学</div>
+    <div class="desc">なぜ許されるのか／誰が得をして誰が損をするのか</div>
+  </a>
+  <a href="#adv">
+    <div class="num">08 / 発展</div>
+    <div class="ttl">ストライキ・国際比較・春闘</div>
+    <div class="desc">ヒックスのパラドックス／協約カバー率／逆U字仮説</div>
+  </a>
+  <a href="#summary">
+    <div class="num">09 / SUMMARY</div>
+    <div class="ttl">まとめと次回への課題</div>
+    <div class="desc">労働者間の利害の不一致という視点／次回は解雇</div>
+  </a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2 class="section-title"><span class="step-badge intro">INTRO</span>前回の復習と本日のゴール</h2>
+
+  <p>第12回では<strong>最低賃金制度</strong>を学んだ。政府が賃金の「下限」を直接規制する政策だった。今回は、政府ではなく<strong>労働者たち自身が集団で賃金・労働条件に働きかける仕組み</strong>、すなわち<strong>労働組合</strong>を扱う。実は両者は深くつながっている ― 買手独占の労働市場では、労働組合による団体交渉は<strong>最低賃金制度とよく似た機能</strong>を果たすのだ。</p>
+
+  <h3>前回の穴埋め ― 言葉を思い出そう</h3>
+  <div class="card">
+    <ul>
+      <li>最低賃金制度における最低賃金額は、<span class="fill">都道府県ごと</span>に決まっている（地域別最低賃金）。現在の東京都の最低賃金額は、時給 <span class="fill">1,226</span> 円（2025年度改定・全国最高）。</li>
+      <li>最低賃金は価格の<span class="fill">下限</span>規制の一種であり、これを<strong>完全競争市場</strong>で導入すると総余剰を減らしてしまう。</li>
+      <li>適切な水準の最低賃金が総余剰を増加させるケースとして、<span class="fill">買手</span>独占の状況がある。</li>
+      <li>労働市場において買い手である企業側が独占的である場合、賃金を社会的に最適な水準よりも<span class="fill">低く</span>設定し、<span class="fill">少ない</span>人数しか雇用しない。</li>
+      <li>企業が自発的に選ぶ水準より高い最低賃金を導入すれば余剰を増やせるが、最低賃金が<span class="fill">高すぎる</span>と、反対に余剰を減らしてしまう。</li>
+      <li>日本では、最低賃金の引き上げによって<span class="fill">10代男性</span>や<span class="fill">既婚中年女性</span>の雇用が減る傾向が実証されている（川口・森 2009 ほか）。</li>
+    </ul>
+  </div>
+
+  <div class="callout intro">
+    <p>前回のカギは<strong>「同じ政策でも、市場の姿しだいで良い規制にも悪い規制にもなる」</strong>だった。今回はこれとまったく同じ論理が労働組合にも当てはまることを確認したうえで、さらに一歩進む。労働組合を考えるときには、<strong>労使の対立</strong>だけでなく、<strong>労働者どうしの利害の違い（多様性）</strong>にも注目する必要がある ― これが本日の中心テーマである。</p>
+  </div>
+
+  <h3>本日のゴール</h3>
+  <ol class="goal-list">
+    <li><span class="gnum">G1</span>日本の労働組合の<strong>法的な仕組み</strong>（憲法28条・労働組合法）と、<strong>組織率16.1%（過去最低）</strong>という現状を説明できる</li>
+    <li><span class="gnum">G2</span>労働組合の<strong>良い面（voice・買手独占の是正・保険機能）</strong>と<strong>悪い面（レントシーキング）</strong>、および賃金・雇用・生産性への<strong>実証結果</strong>を挙げられる</li>
+    <li><span class="gnum">G3</span>労働者が<strong>同質的</strong>な場合、市場が競争的か買手独占的かで<strong>組合の厚生効果が逆転する</strong>ことを需給図で示せる</li>
+    <li><span class="gnum">G4</span>生産性の異なる2人の労働者モデルで、組合が自発的に形成される条件 $v_A+v_B\geq 2c$ かつ $v_A-v_B\leq 2c$ を導出・説明できる</li>
+    <li><span class="gnum">G5</span><strong>ユニオンショップ協定（強制加入）</strong>が総余剰を増やす一方で<strong>損をする労働者を生む</strong>ことを、モデルにもとづいて説明できる</li>
+  </ol>
+</section>
+
+<!-- CASE -->
+<section id="case">
+  <h2 class="section-title"><span class="step-badge s-case">導入</span>1人で交渉するか、みんなで交渉するか</h2>
+
+  <p>まず、身近な賃上げ交渉の場面から考えよう。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>ケース1：Aさんが1人で交渉する</h4>
+      <p>日本企業X社で働くAさんは、会社に<strong>毎月50万円</strong>の利益をもたらす。現在の月給は<strong>25万円</strong>だが、最近の物価高で生活が楽ではない。そこで経営者に賃金交渉を試みる。ただしX社を離職した場合にAさんが得られる月給は<strong>20万円</strong>とする。</p>
+      <p>Aさんは賃上げを勝ち取れるだろうか？</p>
+    </div>
+    <div class="card">
+      <h4>ケース2：10人の労働者が全員で交渉する</h4>
+      <p>X社の労働者は全部で<strong>10人</strong>。全員が毎月50万円の利益を会社にもたらし、月給は25万円、離職した場合の月給は20万円とする。今度は<strong>全員そろって</strong>経営者に賃金交渉を試みる。</p>
+      <p>労働者たちは賃上げを勝ち取れるだろうか？1人のときと何が違うだろうか？</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>ケース1の考え方（前回までの復習）：</strong>Aさんが残ることで生まれる価値は月50万円、Aさんの外部機会は20万円。したがって交渉がまとまりうる賃金の範囲は<strong>20万円〜50万円</strong>である。交渉力が対等（ナッシュ交渉解）なら、余剰 $50-20=30$ 万円を折半して<strong>月給35万円</strong>あたりに落ち着く。現状の25万円は交渉次第で引き上げの余地がある、ということになる。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 1</span>
+      <span class="discuss-time">3分</span>
+    </div>
+    <div class="discuss-q">10人全員で交渉すると、1人で交渉する場合と比べて何が変わるだろうか。「良くなること」と「難しくなること」を1つずつ挙げてみよう。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          <p>良くなること：交渉を<strong>1回にまとめられる</strong>（交渉費用の削減）。全員で辞めると会社への打撃が大きいので<strong>交渉力が増す</strong>。個々人では言い出しにくい不満も集団なら伝えやすい。</p>
+          <p>難しくなること：10人の<strong>希望が同じとは限らない</strong>。賃金より休暇が欲しい人、成果に応じた差を付けてほしい人もいる。集団で交渉すると<strong>個人の希望が通りにくくなる</strong> ― これが本日の理論モデルの出発点になる。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">本日の見取り図</span>
+    <p>労働組合には「交渉費用を減らす」というメリットと、「個人の希望が叶えにくくなる」というデメリットがある。<strong>労働者が同質的ならメリットだけ</strong>が働くが、<strong>多様性があるとトレードオフ</strong>が生まれ、組合ができるかどうかは多様性の程度で決まる。この流れを、制度→役割→理論モデルの順で確かめていく。</p>
+  </div>
+</section>
+
+<!-- INST -->
+<section id="inst">
+  <h2 class="section-title"><span class="step-badge s-inst">制度</span>日本の労働組合と組織率</h2>
+
+  <h3>労働組合は憲法で保障された仕組み</h3>
+  <div class="quote">
+    「勤労者の団結する権利及び団体交渉その他の団体行動をする権利は、これを保障する。」
+    <span class="src">― 日本国憲法 第28条（団結権・団体交渉権・団体行動権＝労働三権）</span>
+  </div>
+  <p>労働組合とは、<strong>労働者が主体</strong>となって、<strong>労働条件の維持改善</strong>を主な目的として組織する、<strong>2名以上</strong>の構成員からなる団体である（労働組合法 第2条）。賃金などの労働条件について、使用者側と<strong>集団的な交渉（団体交渉）</strong>を行う。</p>
+
+  <h3>組合の種類</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>種類</th><th>まとまり方</th><th>例・特徴</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">職業別組合</td><td class="left">同じ職種・技能の労働者が企業を横断して組織</td><td class="left">労働組合の歴史的な出発点（18世紀の英米）</td></tr>
+      <tr><td class="lead">産業別組合</td><td class="left">同じ産業の労働者が企業を横断して組織</td><td class="left">欧州で主流（例：ドイツの IG Metall）</td></tr>
+      <tr><td class="lead highlight">企業別組合</td><td class="left">同じ企業・事業所の労働者が組織</td><td class="left"><strong>日本で主流</strong>。正社員中心になりやすい</td></tr>
+      <tr><td class="lead">一般組合</td><td class="left">産業・職種を問わず個人加入できる</td><td class="left">中小企業の労働者や非正規雇用の受け皿</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>参加も脱退も自由 ― 組合は任意団体</h3>
+  <div class="card">
+    <ul>
+      <li>労働組合の形成は<strong>自由</strong>：労働者が自発的につくるものであり、参加を強制されるものではない</li>
+      <li><strong>任意団体</strong>なので、構成員を自ら決定できる（労働者からの参加希望を拒否することも可能）</li>
+      <li>ただし、産業・企業・職種を理由とする加入制限は認められても、<strong>人種や性別などを理由とする加入拒否は違法</strong>とされる</li>
+      <li><strong>脱退も自由</strong>：脱退に組合の承認が必要とする規定は<strong>無効</strong>（参考：町内会やPTAも脱退は自由）</li>
+    </ul>
+  </div>
+
+  <h3>国によって違う労組法制と交渉の仕組み</h3>
+  <p>複数の組合の併存を認めるかどうかは、国によって異なる。日本では憲法28条にもとづき、<strong>少数組合にも独自の団体交渉権</strong>が認められる。たとえば日本航空（JAL）には、運航乗務員・客室乗務員・地上社員など、さまざまな労働者を代表する組合が複数存在していた。これに対して<strong>アメリカ</strong>では、<strong>排他的交渉代表制度</strong>により、全労働者の過半数の支持を得た組合だけが、全労働者を代表して交渉を行う。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>交渉のレベル</th><th>主な国</th><th>仕組み</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">分権的（企業・事業所・工場ごと）</td><td>日・米・英・加</td><td class="left">雇用された労働者と使用者が直接交渉する。企業内に複数の組合が併存する場合もある</td></tr>
+      <tr><td class="lead">中央集権的（産業・全国レベル）</td><td>独・仏・伊</td><td class="left">経営者団体と労働組合が賃金を決定し、それを所与として各企業の雇用量が決まる</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>本講義では、このうち<strong>日本型の企業別・事業所別の交渉</strong>を念頭に置いて考えていく。</p>
+
+  <h3>組織率は過去最低の16.1%</h3>
+  <div class="kv-grid">
+    <div class="kv"><div class="big">16.1%</div><div class="lbl">推定組織率（2024年6月末）。前年比 0.2 ポイント低下で過去最低</div></div>
+    <div class="kv"><div class="big">55.8%</div><div class="lbl">ピーク時（1949年）の組織率。約75年で3分の1以下に</div></div>
+  </div>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="労働組合の推定組織率の推移">
+      <!-- grid -->
+      <g stroke="#eceae3" stroke-width="1">
+        <line x1="64" y1="25"  x2="612" y2="25"/>
+        <line x1="64" y1="85"  x2="612" y2="85"/>
+        <line x1="64" y1="145" x2="612" y2="145"/>
+      </g>
+      <!-- axes -->
+      <line x1="64" y1="18" x2="64" y2="205" stroke="#4b5563" stroke-width="1.3"/>
+      <line x1="64" y1="205" x2="612" y2="205" stroke="#4b5563" stroke-width="1.3"/>
+      <g font-size="11" fill="#6b7280" text-anchor="end" font-family="JetBrains Mono, monospace">
+        <text x="56" y="209">0</text>
+        <text x="56" y="149">20</text>
+        <text x="56" y="89">40</text>
+        <text x="56" y="29">60</text>
+      </g>
+      <text x="30" y="16" font-size="12" fill="#6b7280">%</text>
+      <g font-size="11" fill="#6b7280" text-anchor="middle" font-family="JetBrains Mono, monospace">
+        <text x="64" y="222">1949</text>
+        <text x="217" y="222">1970</text>
+        <text x="364" y="222">1990</text>
+        <text x="437" y="222">2000</text>
+        <text x="583" y="222">2020</text>
+      </g>
+      <!-- series -->
+      <polyline fill="none" stroke="#0e7490" stroke-width="2.6" stroke-linejoin="round"
+        points="64,37.6 144,108.4 217,98.8 291,112.6 364,129.4 437,140.5 510,149.5 583,153.7 612,156.7"/>
+      <circle cx="64" cy="37.6" r="5" fill="#0e7490" stroke="#fff" stroke-width="2"/>
+      <circle cx="612" cy="156.7" r="5" fill="#b91c1c" stroke="#fff" stroke-width="2"/>
+      <text x="80" y="38" font-size="12" fill="#0e7490" font-weight="700">55.8%（1949・ピーク）</text>
+      <text x="606" y="180" font-size="12" fill="#b91c1c" font-weight="700" text-anchor="end">16.1%（2024・過去最低）</text>
+    </svg>
+    <div class="caption">労働組合の推定組織率の推移（雇用者に占める組合員の割合）。出所：厚生労働省「労働組合基礎調査」より作成（中間年の値は概数）</div>
+  </div>
+
+  <p>組織率は産業によって大きく異なる。そして全体としては<strong>長期的な低下傾向</strong>が続いている。なぜだろうか。</p>
+  <div class="callout">
+    <p><strong>組織率低下の経済学的な説明：</strong>労働組合に参加することの<strong>メリットが減少</strong>し、<strong>費用が増加</strong>したから。具体的には ―</p>
+    <ul>
+      <li>長いデフレ経済のもとでは、そもそも賃上げを勝ち取ることが難しかった（メリットの減少）</li>
+      <li>労働者の<strong>好みの違いや生産性の差異が大きくなり</strong>、集団的に交渉することのコストが増えた（費用の増加）</li>
+    </ul>
+    <p>2つ目の説明は、後半のモデルで出てくる条件 $v_A-v_B\leq 2c$ の話そのものである。</p>
+  </div>
+
+  <div class="discuss">
+    <div class="discuss-head">
+      <span class="discuss-tag">話し合い 2</span>
+      <span class="discuss-time">3分</span>
+    </div>
+    <div class="discuss-q">あなたの身の回り（アルバイト先・就職予定の業界など）で、労働組合の存在を感じたことはあるだろうか。「ない」としたら、それはなぜだと思うか。</div>
+    <div class="discuss-hint">
+      <details>
+        <summary>考えるヒント</summary>
+        <div class="body">
+          <p>日本の企業別組合は<strong>正社員中心</strong>で、パート・アルバイトはそもそも組合の外にいることが多い。また、産業（小売・飲食など）によって組織率は大きく異なる。「メリットが小さい／自分と利害が違う人の集まりに見える」という感覚は、本日のモデルの言葉でいえば<strong>多様性の増大</strong>として説明できる。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE -->
+<section id="role">
+  <h2 class="section-title"><span class="step-badge s-role">役割</span>労働組合の光と影 ― 役割と実証</h2>
+
+  <h3>起源は「保険」だった</h3>
+  <p>労働組合は<strong>18世紀に英米で職業別組合として発生</strong>した。当初は、組合員の間で<strong>失業・死亡・高齢化のリスクを分担する保険機能</strong>を担っていた。このような伝統から、労働組合は<strong>組合員間の賃金が比較的平等になることを志向する</strong>と言われている。この「平等志向」は、後で見るように、生産性の高い労働者にとっては組合に入らない理由にもなる。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>良い面 ― 効率性の改善</h4>
+      <ul>
+        <li>個々の労働者の<strong>声を吸い上げて情報共有</strong>する</li>
+        <li>不満を「辞める（exit）」ではなく<strong>「発言する（voice）」</strong>を通じて解決に導く（Hirschman 1970）</li>
+        <li>労働市場が<strong>買手独占</strong>のとき、団体交渉が<strong>厚生を改善</strong>する（前回の最低賃金と同じ論理）</li>
+        <li>市場では提供されにくい<strong>失業保険</strong>などの保険を提供する</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>悪い面 ― レントシーキング活動</h4>
+      <ul>
+        <li>インフラ産業など<strong>競争が弱い市場</strong>で独占的なレント（超過利潤）の分け前を獲得し、その分<strong>消費者が損をする</strong></li>
+        <li>雇用を守るために<strong>技術進歩や規制改革に反対</strong>する行動をとることがある</li>
+      </ul>
+      <h4>企業別組合（日本型）の良い面</h4>
+      <ul>
+        <li>企業内の<strong>配置転換</strong>を受け入れやすく、労働移動や幅広い技能形成が容易</li>
+        <li>労使の<strong>対立構造が鮮明になりにくい</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>実証研究 ― 組合は賃金・雇用・生産性をどう変えるか</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>影響先</th><th>海外の結果</th><th>日本の結果</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="lead">賃金</td>
+        <td class="left">欧米では組合員の方が<strong>10%程度高い</strong>とする研究が多い</td>
+        <td class="left">男性では組合との関係が見られず、<strong>女性は組合員の方が高い</strong>という結果</td>
+      </tr>
+      <tr>
+        <td class="lead">雇用</td>
+        <td class="left" colspan="2">組合がある方が、<strong>好況時に雇用を増やさず、不況時に減らさない</strong>（雇用の変動をならす）</td>
+      </tr>
+      <tr>
+        <td class="lead">生産性</td>
+        <td class="left">無関係か、小さい正の値とする結果が多い</td>
+        <td class="left">生産性の<strong>水準で10〜20%</strong>、生産性の<strong>成長率で0.5%</strong>の正の効果（森川 2008, RIETI）</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout step2">
+    <p><strong>企業の視点：</strong>組合があると生産性が上がる代わりに、労働者に支払う<strong>賃金も上昇</strong>する（Freeman and Medoff 1984, <em>What Do Unions Do?</em>）。つまり「組合＝企業の敵」と単純には言えず、企業にとって組合の存在は<strong>一長一短</strong>である。</p>
+  </div>
+</section>
+
+<!-- HOMO -->
+<section id="homo">
+  <h2 class="section-title"><span class="step-badge s-homo">同質的</span>労働者が同質的な場合 ― 市場の姿で評価が逆転する</h2>
+
+  <p>まず、労働者がみな同じ（同質的）と仮定して、組合の効果を需給図で考える。同質的な労働者にとって、団体で交渉することに<strong>デメリットは存在しない</strong>。賃金も（場合によっては雇用も）増えるのだから、集団で行動することになる。問題は、その集団行動が<strong>社会全体にとって</strong>良いのか悪いのかであり、答えは前回とまったく同じで<strong>市場の姿しだい</strong>である。</p>
+
+  <div class="split">
+    <div class="card">
+      <h4>競争的な市場に組合ができると</h4>
+      <p>労働者も企業も多数いる<strong>競争的な労働市場</strong>に組合ができると、組合は余剰が最大化される水準より<strong>高い賃金</strong>を要求し、雇用量が<strong>過少</strong>になる。集団で価格をつり上げる行動は<strong>価格カルテルと同じ効果</strong>を生むため、総余剰の最大化という視点からは規制すべき対象になる。</p>
+    </div>
+    <div class="card">
+      <h4>買手独占の市場に組合ができると</h4>
+      <p>労働者が多数で企業側が<strong>独占的（買手独占）</strong>な場合、企業は余剰最大化の水準より<strong>低い賃金・過少な雇用</strong>を選んでいる。ここで労働者が集団として振る舞うと、賃金が上がり<strong>雇用量も増えて</strong>、総余剰が増加しうる。組合の存在が<strong>社会厚生を改善</strong>する ― 団体交渉は<strong>買手独占の場合の最低賃金制度と機能が似ている</strong>。</p>
+    </div>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-title">労働組合の要求賃金と雇用 ― 市場の姿を切り替えて確かめよう（第12回と同じ数値例：需要 $MV=120-2L$、供給 $w=L$）</div>
+    <canvas id="cv-union" height="300"></canvas>
+    <div class="mode-switch">
+      <label><input type="radio" name="mkt" value="comp" checked>競争的な市場</label>
+      <label><input type="radio" name="mkt" value="mono">買手独占の市場</label>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <label>組合が交渉で獲得する賃金 w <span class="readout" id="ru-w">40</span></label>
+        <input type="range" id="su-w" min="20" max="80" step="1" value="40">
+      </div>
+    </div>
+    <div class="readout-panel">
+      <div class="item"><span class="k">雇用量 L</span><span class="v" id="ou-emp">40.0</span></div>
+      <div class="item"><span class="k">失業（超過供給）</span><span class="v" id="ou-unemp">0.0</span></div>
+      <div class="item"><span class="k">総余剰 TS</span><span class="v" id="ou-ts">2400</span></div>
+      <div class="item"><span class="k">組合がない場合の TS</span><span class="v" id="ou-base">2400</span></div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="sw" style="background:#b45309"></span>限界価値曲線（労働需要）</span>
+      <span class="item"><span class="sw" style="background:#0e7490"></span>労働供給曲線</span>
+      <span class="item" id="lg-mcl" style="display:none"><span class="sw" style="background:#64748b"></span>労働の限界費用（買手独占）</span>
+      <span class="item"><span class="sw" style="background:#dc2626"></span>組合の獲得賃金</span>
+      <span class="item"><span class="box" style="background:rgba(185,28,28,.15)"></span>死荷重</span>
+    </div>
+    <div class="verdict" id="vu"></div>
+  </div>
+
+  <div class="note">
+    <span class="tag">操作のヒント</span>
+    <p>まず「競争的な市場」で賃金を40より上げてみよう（失業と死荷重が生まれる）。次に「買手独占の市場」に切り替えると、組合がない場合の賃金・雇用は 30・30 に落ちている。そこから賃金を 40 まで上げると<strong>雇用も余剰も増える</strong>ことを確認しよう。40 を超えるとどうなるだろうか。</p>
+  </div>
+
+  <h3>経済理論は組合をどうモデル化してきたか</h3>
+  <p>既存の経済理論研究では、組合を<strong>1つの経済主体</strong>として捉えることが多い。交渉できる範囲の違いで、代表的なモデルが3つある。</p>
+  <div class="split3">
+    <div class="card">
+      <h4>標準モデル（right to manage）</h4>
+      <p>企業と組合が<strong>賃金のみ</strong>について交渉し、採用と解雇（雇用量）は企業が決める。決まった賃金のもとで企業が需要曲線上の雇用を選ぶため、結果は<strong>非効率的</strong>になる。</p>
+    </div>
+    <div class="card">
+      <h4>弱効率モデル</h4>
+      <p><strong>賃金と雇用量</strong>の両方について交渉する。賃金だけの交渉よりも効率的な結果を実現できる。</p>
+    </div>
+    <div class="card">
+      <h4>強効率モデル</h4>
+      <p>賃金・雇用量に限らず<strong>すべての面</strong>について交渉できる。交渉の対象が広いほど、パレート効率的な合意に近づける。</p>
+    </div>
+  </div>
+
+  <div class="callout step2">
+    <p><strong>しかし現実には、労働者には多様性がある。</strong>多様性がある場合には、労使の対立だけでなく、<strong>労働者間の利益の不一致</strong>にも注目する必要がある。団体交渉のメリット（交渉費用の削減）だけでなく、<strong>個人の希望が叶えられなくなるデメリット</strong>が発生し、このトレードオフの大きさ ― つまり異質性の程度 ― によって、団体交渉が実現するか否かが決まる。ここから先は、組合を1つの主体と見るのではなく、<strong>中身の労働者たち</strong>に踏み込む。</p>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section id="model">
+  <h2 class="section-title"><span class="step-badge s-model">モデル</span>多様性がある場合の基本モデル</h2>
+
+  <h3>3つの疑問</h3>
+  <div class="callout intro">
+    <ul>
+      <li>労働組合があることで<strong>交渉費用が削減される</strong>という状況を、どうすれば明確に説明できるのか</li>
+      <li>ユニオン・ショップ協定のような<strong>強制的に組合に加入させるルール</strong>が合法か違法かで、社会厚生はどう変わるのか</li>
+      <li>個々のルールによって、<strong>どのような労働者が得をして、どのような労働者が損をするのか</strong></li>
+    </ul>
+    <p>これらを明確に議論するために、<strong>最もシンプルな理論モデル</strong>を使う。</p>
+  </div>
+
+  <h3>モデルの設定</h3>
+  <div class="card">
+    <ul>
+      <li>労働者は <strong>A と B の2人</strong>。生産性はそれぞれ $v_A,\ v_B$ で、$v_A \geq v_B \geq 0$ とする（生産性や好みが異なる労働者が2種類いる、と考えてもよい）</li>
+      <li>労働者は2人いるが、<strong>生産活動は独立</strong>に行われる（Aの生産はBに影響しない）</li>
+      <li>基準化のため、<strong>外部機会（他社で得られる利得）はゼロ</strong>とする</li>
+      <li>労使間交渉は<strong>ナッシュ交渉解</strong>：合意から得られる各自の利得の積を最大化する（公理による正当化：パレート最適性・対称性・測定基準からの独立性・無関係な選択肢からの独立性）→ ここでは<strong>余剰を折半</strong>すると理解すればよい</li>
+      <li>交渉のたびに、<strong>交渉費用 $c$ が労使双方に発生</strong>する</li>
+      <li>労働者間の交渉コストはゼロと仮定。組合をつくった場合、<strong>組合メンバーの収入は均等に分ける</strong>と仮定する（参加に伴い生産性の高い労働者に損失が出る＝<strong>集団的交渉のデメリット</strong>を表現している）</li>
+    </ul>
+  </div>
+
+  <h3>Step 1 ― 個別交渉の場合</h3>
+  <p>各労働者が別々に企業と交渉すると、交渉は2回行われ、そのたびに双方に費用 $c$ がかかる。ナッシュ交渉解により生産物 $v_i$ を折半するので：</p>
+  <div class="math-block">
+    $$\text{労働者 } i \text{ の取り分}=\frac{v_i}{2}-c,\qquad
+      \text{企業の収益}=\frac{v_A+v_B}{2}-2c$$
+  </div>
+  <p>労働者が交渉に参加する（働く）条件は、取り分が外部機会（ゼロ）以上であること：</p>
+  <div class="math-block">
+    $$\frac{v_A}{2}-c\geq 0,\qquad \frac{v_B}{2}-c\geq 0
+      \quad\Longleftrightarrow\quad v_A\geq 2c,\ \ v_B\geq 2c$$
+  </div>
+  <ul>
+    <li>生産性が低い <strong>B の参加条件が最も成立しにくい</strong>（$v_B$ が参加するなら、$v_A$ も企業も参加する）</li>
+    <li>したがって、<strong>A のみが参加する（働く）場合</strong>もある（$v_A\geq 2c > v_B$ のとき）</li>
+  </ul>
+
+  <h3>Step 2 ― 組合を形成する場合（自由参加）</h3>
+  <p>2人が組合をつくって交渉すると、交渉は<strong>1回</strong>で済む。組合と企業が合計の生産物 $v_A+v_B$ を折半し、双方の交渉費用は $c$ ずつ：</p>
+  <div class="math-block">
+    $$\text{組合メンバーの合計収入}=\frac{v_A+v_B}{2}-c,\qquad
+      \text{1人当たり}=\frac{v_A+v_B}{4}-\frac{c}{2}$$
+    $$\text{企業の利益}=\frac{v_A+v_B}{2}-c$$
+  </div>
+  <div class="callout">
+    <p><strong>企業は常に得をする：</strong>個別交渉では費用が $2c$、組合との交渉なら $c$。企業の利益は個別交渉のときより <strong>$c$ だけ多い</strong>ので、企業にとって組合との一括交渉は<strong>常に得</strong>になる。これが「組合による交渉費用の削減」の明確な表現である。</p>
+  </div>
+
+  <h3>Step 3 ― 自由参加で組合が形成される条件</h3>
+  <p>自由参加ルールのもとで組合ができるためには、2つの条件が必要になる。</p>
+  <div class="math-block">
+    <p style="margin:0 0 4px; font-size:14px;"><strong>条件1：</strong>1人当たりの収入が（外部機会ゼロより）正であること</p>
+    $$\frac{v_{A}+v_{B}}{4}-\frac{c}{2}\geq 0 \;\Longleftrightarrow\; v_{A}+v_{B}\geq 2 c$$
+    <p style="margin:10px 0 4px; font-size:14px;"><strong>条件2：</strong>団体交渉により相対的に損をする労働者 A にとって、個別交渉よりも得なこと</p>
+    $$\frac{v_{A}+v_{B}}{4}-\frac{c}{2}\geq \frac{v_{A}}{2}-c \;\Longleftrightarrow\; v_{A}-v_{B}\leq 2c$$
+  </div>
+  <ul>
+    <li>条件2は、<strong>労働者間の生産性の差が小さいこと</strong>を要求している。差が $2c$ を超えると、A は「自分1人で交渉した方が得」と考えて組合に入らない</li>
+    <li>一方、生産性の低い B は常に組合の方が得（$\frac{v_A+v_B}{4}-\frac{c}{2}-\left(\frac{v_B}{2}-c\right)=\frac{v_A-v_B}{4}+\frac{c}{2}\geq 0$）。<strong>平等分配は生産性の低い側に有利</strong>だからである</li>
+  </ul>
+
+  <div class="note">
+    <span class="tag">歴史との対応</span>
+    <p>過去の炭鉱や工場の労働者のように<strong>比較的同質的</strong>（$v_A-v_B$ が小さい）だった時代には、集団的交渉のメリットを享受しやすかった。その後、<strong>労働者の多様性が増加</strong>し（$v_A-v_B$ の拡大）、単一の組合では労働者の利益を代表できなくなった。日本では複数組合が使用者側と交渉可能なので、<strong>組合の分裂が起こりやすい環境</strong>と言える。条件 $v_A-v_B\leq 2c$ は、組織率の低下という現実とぴったり対応している。</p>
+  </div>
+</section>
+
+<!-- COND -->
+<section id="cond">
+  <h2 class="section-title"><span class="step-badge s-cond">条件</span>組合形成の条件と強制加入 ― 領域図で確かめる</h2>
+
+  <h3>強制加入（ユニオンショップ）の場合</h3>
+  <p>ユニオンショップ制により、組合への加入が実質的に<strong>強制</strong>のケースを考える。労働者の選択肢は「この企業で（組合員として）働く」か「他社でゼロを受け取る」かの<strong>2択</strong>になる。したがって：</p>
+  <div class="math-block">
+    <p style="margin:0 0 4px; font-size:14px;">組合成立の条件は<strong>条件1のみ</strong>になる：</p>
+    $$\frac{v_{A}+v_{B}}{4}-\frac{c}{2}\geq 0 \;\Longleftrightarrow\; v_{A}+v_{B}\geq 2 c$$
+  </div>
+  <p>生産性の差が大きい（$v_A-v_B>2c$）とき、労働者 A にとっては個別交渉の方が得なのに、外部機会（ゼロ）よりはましなので、<strong>不本意ながら組合に参加する</strong>ことになる。</p>
+
+  <div class="graph-wrap">
+    <div class="graph-title">組合が成立する領域 ― 横軸 $v_B$・縦軸 $v_A$ の平面（$v_A \geq v_B$ の範囲）。点をドラッグして動かせる</div>
+    <canvas id="cv-region" height="300"></canvas>
+    <div class="controls">
+      <div class="control">
+        <label><span>Aの生産性 v<sub>A</sub></span> <span class="readout" id="rr-va">30</span></label>
+        <input type="range" id="sr-va" min="0" max="60" step="1" value="30">
+      </div>
+      <div class="control">
+        <label><span>Bの生産性 v<sub>B</sub></span> <span class="readout" id="rr-vb">20</span></label>
+        <input type="range" id="sr-vb" min="0" max="60" step="1" value="20">
+      </div>
+      <div class="control">
+        <label>交渉費用 c <span class="readout" id="rr-c">10</span></label>
+        <input type="range" id="sr-c" min="4" max="26" step="1" value="10">
+      </div>
+    </div>
+    <div class="legend">
+      <span class="item"><span class="box" style="background:rgba(14,116,144,.16)"></span>自由参加でも組合が成立</span>
+      <span class="item"><span class="box" style="background:rgba(180,83,9,.14)"></span>自由参加では個別交渉（全員が働く）</span>
+      <span class="item"><span class="box" style="background:rgba(180,83,9,.28)"></span>自由参加ではAのみ働く</span>
+      <span class="item"><span class="box" style="background:rgba(107,114,128,.12)"></span>取引なし（組合も個別交渉も不成立）</span>
+    </div>
+    <div class="readout-panel">
+      <div class="item"><span class="k">個別交渉：A</span><span class="v" id="or-ia">–</span></div>
+      <div class="item"><span class="k">個別交渉：B</span><span class="v" id="or-ib">–</span></div>
+      <div class="item"><span class="k">組合：1人当たり</span><span class="v" id="or-u">–</span></div>
+      <div class="item"><span class="k">総余剰（自由参加）</span><span class="v" id="or-tsf">–</span></div>
+      <div class="item"><span class="k">総余剰（強制加入）</span><span class="v" id="or-tsc">–</span></div>
+    </div>
+    <div class="verdict" id="vr"></div>
+  </div>
+
+  <h3>強制加入は総余剰を必ず増やす ― しかし</h3>
+  <div class="split">
+    <div class="card">
+      <h4>自由参加なら個別交渉になる領域（$v_A-v_B>2c$、両者が働く）</h4>
+      <p>強制加入にすると、独自交渉と比べて <strong>A の利得は減少する</strong>が、交渉費用が削減されるため<strong>総余剰は増加する</strong>（$v_A+v_B-4c$ から $v_A+v_B-2c$ へ）。</p>
+    </div>
+    <div class="card">
+      <h4>自由参加なら A のみが働く領域（$v_B<2c$）</h4>
+      <p>この領域でも、強制加入にすると B の生産分が加わり、<strong>総余剰は増加する</strong>（$v_A-2c$ から $v_A+v_B-2c$ へ）。</p>
+    </div>
+  </div>
+  <div class="callout step2">
+    <p>余剰の最大化（＝効率性）の観点からは、<strong>労働組合は強制加入の方が常に良い</strong>ように見える。<strong>しかし、これは本当か？</strong>強制加入のもとでは、生産性の高い A が<strong>確実に損をしている</strong>。効率（総余剰）と分配（誰が得をするか）を分けて考える必要がある。さらに、企業の行動も変わってしまう ― 次を見よう。</p>
+  </div>
+
+  <h3>企業の視点 ― 採用できる労働者に「幅」ができる</h3>
+  <p>強制加入の労働組合があるとき、企業は<strong>既存の労働者の能力から上下に一定の範囲に入る労働者のみを採用</strong>するようになる（能力差が大きい労働者を雇うと、組合の平等分配のもとで不満や離職が生じるため）。つまり組合があると、<strong>能力の面で同質的な組織</strong>になる（Freeman 1983; Abowd and Farber 1982）。</p>
+  <div class="note">
+    <span class="tag">ポイント</span>
+    <p>企業にとって労働組合があることには<strong>一長一短</strong>がある（静学的なモデルの結論とは違う）：交渉費用は削減できるが、同時に<strong>採用できる労働者の能力に上限（範囲）ができる</strong>。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q1</span>
+    </div>
+    <div class="answer-q">$v_A=30,\ v_B=10,\ c=8$ とする。(1) 自由参加ルールのもとで組合はできるか。条件1・条件2を数値で確かめよう。(2) 強制加入（ユニオンショップ）なら組合はできるか。そのとき A・B それぞれの利得はいくらで、自由参加の場合と比べて誰が得をして誰が損をするか。（上の領域図に同じ数値を入れて答え合わせができる）</div>
+    <textarea class="answer-input" data-qid="q1" placeholder="条件1：vA+vB=40 と 2c=16 を比べると …&#10;条件2：vA−vB=20 と 2c=16 を比べると …&#10;強制加入の場合：1人当たりの利得は …。損をするのは …"></textarea>
+    <span class="answer-save" data-for="q1">未保存</span>
+  </div>
+</section>
+
+<!-- USHOP -->
+<section id="ushop">
+  <h2 class="section-title"><span class="step-badge s-ushop">ユニオンショップ</span>ユニオンショップ制の経済学</h2>
+
+  <h3>ユニオンショップ協定とは</h3>
+  <p>労働法では、労働者には組合に<strong>加入・脱退する自由</strong>があるとされる。それでは、<strong>ユニオン・ショップ協定</strong>は許されるのだろうか。ユニオン・ショップとは、使用者が、自分が雇用する労働者のうち<strong>採用後に労働組合に加入しなかった労働者や、脱退した労働者を解雇する義務を負う</strong>仕組みである。</p>
+  <div class="kv-grid">
+    <div class="kv"><div class="big">69.8%</div><div class="lbl">ユニオンショップ協定が結ばれている事業所の割合（民営事業所・労働組合員30人以上の労働組合。「労働組合活動等に関する実態調査」2021年）</div></div>
+    <div class="kv"><div class="big">2択</div><div class="lbl">ユシ協定下の労働者の選択肢：「組合員としてこの企業で働く」か「他社に行く」か ― モデルの「強制加入」に対応</div></div>
+  </div>
+
+  <h3>法的な位置づけと国際比較</h3>
+  <div class="card">
+    <ul>
+      <li>ユニオン・ショップ協定には制限がある：組合が<strong>過半数の労働者を組織</strong>していることが必要</li>
+      <li>実質的には、<strong>「労働組合一般」への参加義務のみが有効</strong>とされる（特定の組合からの脱退・除名だけを理由とする解雇は認められにくい）</li>
+      <li>国によっては<strong>団結しない自由（消極的団結権）を侵害する</strong>として法律で禁止される：<strong>ドイツ、フランス</strong></li>
+      <li>アメリカは州により異なるが、<strong>クローズド・ショップ制</strong>（特定の労働組合のメンバーしか企業が雇用できない仕組み）は<strong>タフト・ハートレイ法</strong>で禁止されている</li>
+    </ul>
+  </div>
+
+  <h3>なぜ組合はユシ協定を望むのか／企業のメリットは何か</h3>
+  <div class="split">
+    <div class="card">
+      <h4>組合側のメリット</h4>
+      <ul>
+        <li>組織率が高い方が<strong>交渉力が強く</strong>なる</li>
+        <li>組合員を組織する<strong>努力費用が不要</strong>になる</li>
+        <li>組合費を払わずに交渉の成果だけ享受する<strong>フリーライド問題を解消</strong>できる</li>
+      </ul>
+      <p>労働者は消極的団結権（団結しない権利）を実現できないが、労使双方に一定のメリットがあるため、<strong>判例通説では有効</strong>とされている。</p>
+    </div>
+    <div class="card">
+      <h4>企業側のメリット</h4>
+      <ul>
+        <li>労働条件の決定や交渉の<strong>費用の削減</strong>（モデルの $2c \to c$）</li>
+        <li>具体例：時間外労働の<strong>36協定</strong>。過半数を組織する労働組合がなければ、パート等を含む事業所の全労働者から<strong>毎年、過半数代表を選ばなければならない</strong>。その手続き費用は実質的に企業が負担している。過半数組合があれば、組合が交渉相手となり手続きが簡単になる</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="tag">研究紹介</span>
+    <p>ユニオンショップ制の下では、組合は努力しなくても組合員を維持できるため<strong>モラルハザード</strong>が起こる、という理論的な指摘がある。しかし高橋（2009）「労働組合は全力を尽くしているか?」では、ユシ協定があると<strong>組合員向けのサービスがむしろ充実する</strong>ことが示されている。理論の予想が常にデータで支持されるとは限らない例である。</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>モデルとの接続：</strong>ユシ協定（強制加入）は総余剰を増やす（交渉費用の節約＋Bの生産の実現）。企業も生産性の低い労働者Bも得をする。一方で、<strong>生産性の高い労働者Aは個別交渉に比べて損をする</strong>。「合法とすべきか」という法制度の問いは、この<strong>効率と分配のトレードオフ</strong>をどう評価するかにかかっている ― これが冒頭の「3つの疑問」への回答である。</p>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q2</span>
+    </div>
+    <div class="answer-q">ユニオンショップ協定を「合法とすべき」か「禁止すべき」か。本日のモデルを使って、<strong>得をする人・損をする人を具体的に挙げたうえで</strong>、あなたの立場を論じよう。（ドイツ・フランスが禁止し、日本の判例が有効とする理由の違いにも触れられるとよい）</div>
+    <textarea class="answer-input" data-qid="q2" placeholder="得をするのは：企業（理由 …）、生産性の低い労働者（理由 …）&#10;損をするのは：…（理由 …）&#10;私の立場：…"></textarea>
+    <span class="answer-save" data-for="q2">未保存</span>
+  </div>
+</section>
+
+<!-- ADV -->
+<section id="adv">
+  <h2 class="section-title"><span class="step-badge s-adv">発展</span>ストライキ・国際比較・春闘</h2>
+
+  <h3>ストライキの経済学 ― ヒックスのパラドックス</h3>
+  <div class="card">
+    <p>ストライキ（争議行為）は、憲法28条の<strong>団体行動権</strong>にもとづく、組合の交渉力の源泉である。しかし、ここに理論的なパズルがある。</p>
+    <ul>
+      <li><strong>ヒックスのパラドックス：</strong>労使双方が合理的なら、ストで生じる損失を避けて<strong>事前に妥結できるはず</strong>。それでも実際にストが起きるのは、モデルに何かが欠けているからだ（Hicks 1963）</li>
+      <li><strong>答え＝情報の非対称性：</strong>企業の本当の「支払い能力」は組合には分からない。ストは企業の収益力をあぶり出す<strong>シグナル</strong>として機能する。ストが長引くほど組合は要求水準を下げる ― 費用をかけて情報が顕示される（Card 1990）</li>
+      <li><strong>日本の文脈：</strong>争議行為は激減し、近年は<strong>ほぼゼロ</strong>になっている。「なぜストが消えたのか？」は、組織率の低下や交渉様式の変化とあわせて考えるべき問いである</li>
+    </ul>
+  </div>
+
+  <h3>組合はいつ賃上げに成功できるか ― 需要の弾力性と交渉力</h3>
+  <p>組合が賃上げに成功できるかどうかは、<strong>労働需要曲線の弾力性</strong>で決まる。需要が非弾力的（賃上げしても雇用が減りにくい）であるほど、組合は強気に出られる。次の<strong>ヒックス＝マーシャルの派生需要の4法則</strong>が知られている（Marshall 1890; Hicks 1932）。労働需要が非弾力的になるのは：</p>
+  <div class="card">
+    <ol>
+      <li>その労働を<strong>他の生産要素で代替しにくい</strong>とき</li>
+      <li>その企業の<strong>生産物への需要が非弾力的</strong>なとき</li>
+      <li>総費用に占める<strong>人件費の割合が小さい</strong>とき（「重要でないことの重要性」）</li>
+      <li>他の生産要素（資本など）の<strong>供給が非弾力的</strong>なとき</li>
+    </ol>
+  </div>
+  <p>この4法則は、標準モデル（right to manage：労働需要曲線上で雇用が決まる）と直結する。組合の賃上げ要求には、<strong>需要の弾力性という理論的な歯止め</strong>がかかっているのである。</p>
+
+  <h3>「組織率が低い＝保護が弱い」とは限らない ― 協約カバー率</h3>
+  <p><strong>組織率</strong>（union density）は労働者に占める組合員の割合、<strong>協約カバー率</strong>（bargaining coverage）は労働協約が適用される労働者の割合。この2つは必ずしも一致せず、そこに各国の制度の違いが表れる。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>国</th><th>組織率</th><th>協約カバー率</th></tr></thead>
+    <tbody>
+      <tr><td class="lead">フランス</td><td>約10%（2019）</td><td class="highlight">約98%（2018）</td></tr>
+      <tr><td class="lead">ドイツ</td><td>約16%（2019）</td><td>約54%（2018）</td></tr>
+      <tr><td class="lead">日本</td><td>16.0%（2025）</td><td>約16%（2021）</td></tr>
+      <tr><td class="lead">アメリカ</td><td>9.9%（2024）</td><td>11.1%（2024）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <p><strong>フランス</strong>は組織率が最低水準なのに、ほぼ全労働者に協約が適用される。鍵は<strong>「協約の拡張適用（extension / erga omnes）」制度</strong> ― 産業別協約を、組合員でない労働者にも法的に広げる仕組みである。<strong>組織率だけで労働者保護の強弱は測れない</strong>。</p>
+  </div>
+  <p class="caption" style="text-align:left;">出所：組織率＝厚生労働省（日）／BLS（米）／DARES（仏）／OECD（独）。協約カバー率＝OECD/AIAS ICTWSS データベース。協約カバー率は数年に一度しか調査されず、参照年は国により異なる。米は組合員9.9%に非組合員を含む被代表率が11.1%。</p>
+
+  <h3>ドイツの労使関係 ― 二元的システム</h3>
+  <div class="card">
+    <p>ドイツでは、賃金交渉と経営参加を<strong>別々の仕組み</strong>が担う「二本柱」になっている。</p>
+    <ul>
+      <li><strong>労働組合（Gewerkschaft）：</strong>産業別に賃金・労働条件を交渉。地域ごとに使用者団体と産業別協約を締結（例：金属産業の IG Metall）</li>
+      <li><strong>事業所委員会（Betriebsrat）：</strong>事業所単位で経営に関与。採用・労働時間・再編などを協議・共同決定する（経営戦略そのものには関与しない）</li>
+      <li><strong>共同決定（Mitbestimmung）：</strong>監査役会への労働者代表の参加。従業員2,000人超の企業では監査役の約半数、500〜2,000人では約3分の1が労働者代表（1976年共同決定法、経営組織法）</li>
+    </ul>
+    <p><strong>日本との対比：</strong>日本は「企業別組合」が交渉と現場代表を<strong>兼ねる</strong>。ドイツは交渉（産業横断）と経営参加（事業所内）を<strong>制度的に分業</strong>している。</p>
+  </div>
+
+  <h3>交渉の集権度とマクロ経済 ― カルムフォース＝ドリフィルの逆U字仮説</h3>
+  <p>賃金交渉のレベル（企業別／産業別／全国）は、失業やインフレといったマクロ経済の成果に影響する。Calmfors and Driffill（1988）は、<strong>分権的（企業別：日・米）と集権的（全国：北欧）の両極端が良好な成果</strong>をあげ、<strong>中間（産業別）が最も悪い</strong>という「逆U字（hump-shape）」の関係を指摘した。</p>
+
+  <div class="static-graph">
+    <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="カルムフォース＝ドリフィルの逆U字仮説">
+      <line x1="70" y1="20" x2="70" y2="195" stroke="#4b5563" stroke-width="1.3"/>
+      <line x1="70" y1="195" x2="600" y2="195" stroke="#4b5563" stroke-width="1.3"/>
+      <path d="M 95,170 Q 335,30 575,170" fill="none" stroke="#b45309" stroke-width="2.8"/>
+      <line x1="335" y1="100" x2="335" y2="195" stroke="#d6d3c7" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <circle cx="95" cy="170" r="5.5" fill="#0e7490" stroke="#fff" stroke-width="2"/>
+      <circle cx="335" cy="100" r="5.5" fill="#b91c1c" stroke="#fff" stroke-width="2"/>
+      <circle cx="575" cy="170" r="5.5" fill="#0e7490" stroke="#fff" stroke-width="2"/>
+      <text x="36" y="16" font-size="12" fill="#6b7280">悪い</text>
+      <text x="36" y="190" font-size="12" fill="#6b7280">良い</text>
+      <g transform="rotate(-90 24 130)"><text x="24" y="130" font-size="12" fill="#6b7280" text-anchor="middle">マクロ経済の成果（失業など）</text></g>
+      <g font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="700">
+        <text x="95" y="218">分権的（企業別）</text>
+        <text x="335" y="218">中間（産業別）</text>
+        <text x="575" y="218">集権的（全国）</text>
+      </g>
+      <g font-size="11.5" fill="#6b7280" text-anchor="middle">
+        <text x="95" y="234">日・米・英</text>
+        <text x="335" y="234">独・仏・伊など</text>
+        <text x="575" y="234">北欧諸国</text>
+      </g>
+      <text x="335" y="86" font-size="12" fill="#b91c1c" font-weight="700" text-anchor="middle">中間が最も悪い</text>
+    </svg>
+    <div class="caption">交渉の集権度とマクロ経済パフォーマンス（Calmfors and Driffill 1988 の逆U字仮説の概念図）</div>
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h4>なぜ両極端が良いのか</h4>
+      <ul>
+        <li><strong>集権的</strong>な組合は、自らの賃上げがインフレや失業に跳ね返ることを<strong>内部化</strong>する</li>
+        <li><strong>分権的</strong>な交渉は、<strong>市場競争そのもの</strong>が賃上げを規律付ける</li>
+        <li><strong>中間</strong>は、外部性を内部化もせず市場規律も弱いため、最悪になりやすい</li>
+      </ul>
+      <p>本講義の国別分類との接続：日・米・英＝分権的／独・仏・伊＝中間〜集権的。</p>
+    </div>
+    <div class="card">
+      <h4>春闘 ― 分権的だが事実上の集権性</h4>
+      <ul>
+        <li>企業別組合が分立する日本で、賃金を事実上「調整」する仕組み</li>
+        <li>毎年春に、主要産業・企業が時期をそろえて一斉に交渉（<strong>パターン交渉</strong>）。大手の妥結額が<strong>「相場」</strong>を形成し、中小企業や未組織労働者にも波及する</li>
+        <li>経済学的には Calmfors–Driffill の<strong>「調整（coordination）」の実例</strong>：形式は分権的（企業別）だが、事実上は集権的に近い賃金決定になる</li>
+        <li>2024〜25年の春闘は、物価高を背景に<strong>歴史的な高水準の賃上げ</strong>となった</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="answer-head">
+      <span class="answer-tag">あなたの回答</span>
+      <span class="answer-id">Q3</span>
+    </div>
+    <div class="answer-q">日本ではストライキがほぼ消えた。その理由を、本日学んだ概念（組織率の低下、企業別組合の特徴、情報の非対称性、春闘による調整など）から<strong>2つ以上</strong>使って説明してみよう。</div>
+    <textarea class="answer-input" data-qid="q3" placeholder="理由1：…&#10;理由2：…&#10;（ヒント：ストは「情報をあぶり出す」ための費用。企業別組合では労使の情報格差が小さいとしたら …）"></textarea>
+    <span class="answer-save" data-for="q3">未保存</span>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <h2 class="section-title"><span class="step-badge summary">SUMMARY</span>まとめと次回への課題</h2>
+
+  <h3>本日の流れ</h3>
+  <ul>
+    <li><strong>制度</strong>：労働組合は憲法28条・労組法にもとづく任意団体。日本は<strong>企業別組合</strong>が中心で、組織率は<strong>16.1%（過去最低）</strong>まで低下。参加も脱退も自由が原則。</li>
+    <li><strong>役割</strong>：良い面は voice による効率改善・買手独占の是正・保険機能。悪い面はレントシーキング。実証では、賃金（欧米+10%程度）・雇用の平準化・生産性（日本では正の効果：森川 2008）。</li>
+    <li><strong>同質的な場合</strong>：競争市場では組合は<strong>カルテル</strong>と同じで総余剰を減らし、買手独占では<strong>最低賃金と同様に</strong>賃金・雇用・総余剰を増やしうる。市場の姿しだいで評価が逆転する。</li>
+    <li><strong>多様性がある場合</strong>：2人の労働者モデルで、自由参加の組合が成立する条件は $v_A+v_B\geq 2c$（1人当たり利益が正）かつ $v_A-v_B\leq 2c$（<strong>生産性の差が小さい</strong>）。企業は交渉費用の節約分 $c$ だけ常に得。</li>
+    <li><strong>強制加入（ユニオンショップ）</strong>：成立条件は $v_A+v_B\geq 2c$ のみに緩む。<strong>総余剰は必ず増える</strong>が、生産性の高い労働者は損をし、企業の採用行動には「能力の幅」の制約が生まれる（Freeman 1983）。</li>
+    <li><strong>発展</strong>：ストは情報の非対称性で説明できる（ヒックスのパラドックス）。組合の力は需要の弾力性で決まる（ヒックス＝マーシャルの4法則）。組織率と協約カバー率は別物（仏は10%と98%）。交渉の集権度とマクロ成果には逆U字の関係（Calmfors–Driffill）、春闘はその「調整」の実例。</li>
+  </ul>
+
+  <div class="callout">
+    <p>今回の通奏低音は、<strong>「労働組合の問題は、労使の対立だけでなく、労働者どうしの利害の不一致の問題でもある」</strong>ということ。労働者の多様性が増すほど、集団的な交渉のメリット（費用削減）をデメリット（個人の希望が通らない）が上回りやすくなり、組合は成立しにくくなる。組織率の長期低下は、この理論と整合的に理解できる。そして「強制加入は効率を高めるが、損をする人を生む」 ― 制度の是非は<strong>効率と分配の両面</strong>から評価する必要がある。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">次回の予告と事前学習</span>
+    <p>次回は<strong>雇用関係の終了（解雇）</strong>について学ぶ。事前学習として、(1) 企業が労働者をクビにする<strong>解雇でトラブルになった事例</strong>にはどのようなものがあるか、(2) 解雇には<strong>どのような法的規制</strong>があるのかを調べてこよう。</p>
+  </div>
+
+  <div class="note">
+    <span class="tag">メモ</span>
+    <p>各セクションに記入した内容はブラウザ内（localStorage）に自動で保存されます。同じ端末・同じブラウザでこのページを再度開けば、続きから読み直せます。</p>
+  </div>
+</section>
+
+<div class="footer">
+  労働経済論 第13回「法律と規制：労働組合 ― 団体交渉の経済学」補助教材<br>
+  日本大学 経済学部 / 安藤至大
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   localStorage への保存 / 読み込み
+   ========================================= */
+const STORAGE_KEY = "labor-lecture-s13-answers";
+function loadAnswers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveAnswers(obj) { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+const answers = loadAnswers();
+document.querySelectorAll("textarea.answer-input").forEach(t => {
+  const qid = t.dataset.qid;
+  if (answers[qid]) t.value = answers[qid];
+  const indicator = document.querySelector(`.answer-save[data-for="${qid}"]`);
+  let saveTimer;
+  const setIndicator = (state) => {
+    if (!indicator) return;
+    if (state === "saved") { indicator.textContent = "保存済み"; indicator.classList.add("saved"); }
+    else if (state === "saving") { indicator.textContent = "保存中…"; indicator.classList.remove("saved"); }
+    else { indicator.textContent = "未保存"; indicator.classList.remove("saved"); }
+  };
+  if (t.value) setIndicator("saved");
+  t.addEventListener("input", () => {
+    setIndicator("saving");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const a = loadAnswers();
+      a[qid] = t.value;
+      saveAnswers(a);
+      setIndicator("saved");
+    }, 350);
+  });
+});
+
+/* 高DPI 描画の共通ヘルパ */
+function fitCanvas(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W: canvas.clientWidth, H: canvas.clientHeight };
+}
+
+/* =========================================
+   グラフ1：組合の要求賃金（競争市場／買手独占）
+   需要 MV = 120 - 2L, 供給 w = L（第12回と同じ）
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("cv-union");
+  if (!canvas) return;
+  const sW = document.getElementById("su-w");
+  const rW = document.getElementById("ru-w");
+  const oEmp = document.getElementById("ou-emp"), oUn = document.getElementById("ou-unemp");
+  const oTs = document.getElementById("ou-ts"), oBase = document.getElementById("ou-base");
+  const v = document.getElementById("vu");
+  const lgMcl = document.getElementById("lg-mcl");
+
+  const A = 120, B = 2;                 // MV = A - B L
+  const Ld = w => (A - w) / B;
+  const Ls = w => w;                    // 供給 w = L
+  const TSof = L => A * L - 1.5 * L * L;
+  const Lstar = 40, Wstar = 40;         // 競争均衡
+  const Lm = 30, Wm = 30;               // 買手独占（MV = MCL = 2L）
+  const Lmax = 62, Wmax = 130;
+  const pad = { l: 52, r: 16, t: 14, b: 38 };
+
+  function mode() {
+    return document.querySelector('input[name="mkt"]:checked').value;
+  }
+
+  function draw() {
+    const { ctx, W, H } = fitCanvas(canvas);
+    const xToPx = L => pad.l + L / Lmax * (W - pad.l - pad.r);
+    const yToPx = w => H - pad.b - w / Wmax * (H - pad.t - pad.b);
+    const m = mode();
+    const wu = +sW.value;
+    rW.textContent = wu;
+
+    // 組合がない場合の基準点
+    const baseL = (m === "comp") ? Lstar : Lm;
+    const baseW = (m === "comp") ? Wstar : Wm;
+    // 組合の賃金が基準を下回るなら拘束しない
+    const binding = wu > baseW + 1e-9;
+    let emp, wage;
+    if (!binding) { emp = baseL; wage = baseW; }
+    else { emp = (wu <= Wstar) ? Ls(wu) : Ld(wu); wage = wu; }
+    // 買手独占では w<=40 の範囲は供給で決まり雇用が増える
+    if (m === "comp" && binding) emp = Ld(wu);
+    const sup = Ls(wage);
+    const unemp = Math.max(0, sup - emp);
+    const ts = TSof(emp);
+    const baseTS = TSof(baseL);
+
+    oEmp.textContent = emp.toFixed(1);
+    oUn.textContent = unemp.toFixed(1);
+    oTs.textContent = ts.toFixed(0);
+    oBase.textContent = baseTS.toFixed(0);
+
+    // grid
+    ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+    for (let L = 10; L <= 60; L += 10) {
+      ctx.beginPath(); ctx.moveTo(xToPx(L), yToPx(0)); ctx.lineTo(xToPx(L), pad.t); ctx.stroke();
+    }
+    for (let w = 20; w <= 120; w += 20) {
+      ctx.beginPath(); ctx.moveTo(pad.l, yToPx(w)); ctx.lineTo(W - pad.r, yToPx(w)); ctx.stroke();
+    }
+    // DWL 塗り（需要と供給に挟まれた emp..L* の領域）
+    if (emp < Lstar - 1e-9) {
+      ctx.beginPath();
+      ctx.moveTo(xToPx(emp), yToPx(A - B * emp));
+      ctx.lineTo(xToPx(Lstar), yToPx(Wstar));
+      ctx.lineTo(xToPx(emp), yToPx(emp));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(185,28,28,.15)"; ctx.fill();
+    }
+    // axes
+    ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, yToPx(0)); ctx.lineTo(W - pad.r, yToPx(0)); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+    for (let w = 0; w <= 120; w += 40) ctx.fillText(w, pad.l - 6, yToPx(w) + 4);
+    ctx.textAlign = "center";
+    for (let L = 0; L <= 60; L += 20) ctx.fillText(L, xToPx(L), yToPx(0) + 16);
+    ctx.font = "12px Noto Sans JP, sans-serif";
+    ctx.fillText("雇用量 L", (pad.l + W - pad.r) / 2, H - 6);
+    ctx.save(); ctx.translate(14, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText("時給 w", 0, 0); ctx.restore();
+
+    // 需要（アンバー）
+    ctx.strokeStyle = "#b45309"; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(A)); ctx.lineTo(xToPx(60), yToPx(0)); ctx.stroke();
+    // 供給（ティール）
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(0)); ctx.lineTo(xToPx(60), yToPx(60)); ctx.stroke();
+    // 買手独占：MCL = 2L
+    if (m === "mono") {
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(0)); ctx.lineTo(xToPx(60), yToPx(120)); ctx.stroke();
+      ctx.setLineDash([]);
+      // 独占点
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.arc(xToPx(Lm), yToPx(Wm), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "11.5px Noto Sans JP, sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("独占点(30,30)", xToPx(Lm) + 7, yToPx(Wm) + 12);
+    }
+    // 組合賃金の水平線
+    if (binding) {
+      ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pad.l, yToPx(wu)); ctx.lineTo(W - pad.r, yToPx(wu)); ctx.stroke();
+    }
+    // 現在の雇用点
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.arc(xToPx(emp), yToPx(wage), 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    // 競争均衡点
+    ctx.fillStyle = "#059669";
+    ctx.beginPath(); ctx.arc(xToPx(Lstar), yToPx(Wstar), 4.5, 0, Math.PI * 2); ctx.fill();
+
+    // verdict
+    if (m === "comp") {
+      lgMcl.style.display = "none";
+      if (!binding) {
+        v.className = "verdict";
+        v.innerHTML = "組合の要求賃金が均衡賃金 40 以下なら、市場に影響はない（賃金 40・雇用 40 のまま）。スライダーを右に動かしてみよう。";
+      } else {
+        v.className = "verdict bad";
+        v.innerHTML = `<strong>競争市場での賃上げはカルテルと同じ。</strong>賃金 ${wu} で雇用は <span class="ng">${emp.toFixed(1)}</span> に減り、働きたいのに働けない失業が ${unemp.toFixed(1)}、死荷重が <span class="ng">${(TSof(Lstar) - ts).toFixed(0)}</span> 発生する。総余剰の観点からは望ましくない。`;
+      }
+    } else {
+      lgMcl.style.display = "inline-flex";
+      if (!binding) {
+        v.className = "verdict bad";
+        v.innerHTML = `組合がなければ、買手独占の企業は賃金 <span class="ng">30</span>・雇用 <span class="ng">30</span> を選び、総余剰は 2250 にとどまる（効率的な 2400 より小さい）。組合が賃金を引き上げるとどうなるか。`;
+      } else if (wu <= Wstar + 1e-9) {
+        v.className = "verdict good";
+        v.innerHTML = `<strong>賃金も雇用も増えた。</strong>団体交渉で賃金が ${wu} になると、雇用は <span class="ok">${emp.toFixed(1)}</span> に増え、総余剰は <span class="ok">${ts.toFixed(0)}</span>（独占時 2250）。買手独占のもとでは組合が厚生を改善する ― 最低賃金と同じ論理。${Math.abs(wu - 40) < 1e-9 ? "<strong>w=40 で効率的な水準（TS=2400）を完全に回復。</strong>" : ""}`;
+      } else {
+        v.className = "verdict bad";
+        v.innerHTML = `<strong>行き過ぎた賃上げ。</strong>賃金 ${wu} は均衡 40 を超えており、雇用は <span class="ng">${emp.toFixed(1)}</span> に減少、総余剰は ${ts.toFixed(0)} に低下（最大 2400）。「適切な水準」を超えると逆効果になるのも最低賃金と同じ。`;
+      }
+    }
+  }
+
+  sW.addEventListener("input", draw);
+  document.querySelectorAll('input[name="mkt"]').forEach(r => r.addEventListener("change", draw));
+  window.addEventListener("resize", draw);
+  draw();
+})();
+
+/* =========================================
+   グラフ2：組合形成の領域図（vB × vA 平面）
+   ========================================= */
+(function() {
+  const canvas = document.getElementById("cv-region");
+  if (!canvas) return;
+  const sVa = document.getElementById("sr-va"), sVb = document.getElementById("sr-vb"), sC = document.getElementById("sr-c");
+  const rVa = document.getElementById("rr-va"), rVb = document.getElementById("rr-vb"), rC = document.getElementById("rr-c");
+  const oIa = document.getElementById("or-ia"), oIb = document.getElementById("or-ib"), oU = document.getElementById("or-u");
+  const oTsf = document.getElementById("or-tsf"), oTsc = document.getElementById("or-tsc");
+  const v = document.getElementById("vr");
+
+  const MAXV = 60;
+  const pad = { l: 52, r: 16, t: 14, b: 38 };
+  const fmt = x => (Math.round(x * 10) / 10).toString();
+
+  function draw() {
+    const { ctx, W, H } = fitCanvas(canvas);
+    const xToPx = vb => pad.l + vb / MAXV * (W - pad.l - pad.r);
+    const yToPx = va => H - pad.b - va / MAXV * (H - pad.t - pad.b);
+    const pxToX = px => (px - pad.l) / (W - pad.l - pad.r) * MAXV;
+    const pxToY = py => (H - pad.b - py) / (H - pad.t - pad.b) * MAXV;
+    canvas._conv = { pxToX, pxToY };
+
+    const va = +sVa.value, vb = +sVb.value, c = +sC.value;
+    const t = 2 * c;
+    rVa.textContent = va; rVb.textContent = vb; rC.textContent = c;
+
+    function poly(points, fill) {
+      ctx.beginPath();
+      points.forEach((p, i) => { const px = xToPx(p[0]), py = yToPx(p[1]); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    }
+
+    // 対象外領域（vA < vB）：薄グレー
+    poly([[0, 0], [MAXV, MAXV], [MAXV, 0]], "rgba(107,114,128,.06)");
+    // 取引なし：vA+vB < 2c（vA>=vB の三角形）
+    poly([[0, 0], [0, Math.min(t, MAXV)], [Math.min(t / 2, MAXV / 2), Math.min(t / 2, MAXV / 2)]], "rgba(107,114,128,.12)");
+    // 自由参加でも組合成立：vA+vB>=2c かつ vA-vB<=2c
+    {
+      const pts = [];
+      pts.push([0, Math.min(t, MAXV)]);
+      if (t < MAXV) { pts.push([MAXV - t, MAXV]); pts.push([MAXV, MAXV]); }
+      else { pts.push([0, MAXV]); pts.push([MAXV, MAXV]); }
+      pts.push([Math.min(t / 2, MAXV / 2), Math.min(t / 2, MAXV / 2)]);
+      poly(pts, "rgba(14,116,144,.16)");
+    }
+    if (t < MAXV) {
+      // Aのみ働く：vA-vB>2c かつ vB<2c
+      poly([[0, t], [0, MAXV], [Math.min(t, MAXV - t), MAXV].slice(0, 2), [Math.min(t, MAXV - t), Math.min(t, MAXV - t) + t]], "rgba(180,83,9,.28)");
+      // 全員個別交渉：vA-vB>2c かつ vB>=2c
+      if (t < MAXV - t) {
+        poly([[t, 2 * t], [t, MAXV], [MAXV - t, MAXV]], "rgba(180,83,9,.14)");
+      }
+    }
+
+    // grid
+    ctx.strokeStyle = "#eceae3"; ctx.lineWidth = 1;
+    for (let x = 10; x <= MAXV; x += 10) { ctx.beginPath(); ctx.moveTo(xToPx(x), yToPx(0)); ctx.lineTo(xToPx(x), pad.t); ctx.stroke(); }
+    for (let y = 10; y <= MAXV; y += 10) { ctx.beginPath(); ctx.moveTo(pad.l, yToPx(y)); ctx.lineTo(W - pad.r, yToPx(y)); ctx.stroke(); }
+
+    // 45度線
+    ctx.strokeStyle = "#9ca3af"; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(0)); ctx.lineTo(xToPx(MAXV), yToPx(MAXV)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 境界線
+    ctx.strokeStyle = "#0e7490"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(Math.min(t, MAXV))); ctx.lineTo(xToPx(Math.min(t / 2, MAXV / 2)), yToPx(Math.min(t / 2, MAXV / 2))); ctx.stroke();
+    if (t < MAXV) {
+      ctx.strokeStyle = "#b45309";
+      ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(t)); ctx.lineTo(xToPx(MAXV - t), yToPx(MAXV)); ctx.stroke();
+    }
+
+    // axes
+    ctx.strokeStyle = "#4b5563"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, yToPx(0)); ctx.lineTo(W - pad.r, yToPx(0)); ctx.stroke();
+    ctx.fillStyle = "#6b7280"; ctx.font = "11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+    for (let y = 0; y <= MAXV; y += 20) ctx.fillText(y, pad.l - 6, yToPx(y) + 4);
+    ctx.textAlign = "center";
+    for (let x = 0; x <= MAXV; x += 20) ctx.fillText(x, xToPx(x), yToPx(0) + 16);
+    ctx.font = "12px Noto Sans JP, sans-serif";
+    ctx.fillText("Bの生産性 vB", (pad.l + W - pad.r) / 2, H - 6);
+    ctx.save(); ctx.translate(14, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText("Aの生産性 vA", 0, 0); ctx.restore();
+
+    // 境界ラベル
+    ctx.font = "11px JetBrains Mono, monospace";
+    ctx.fillStyle = "#0e7490"; ctx.textAlign = "left";
+    ctx.fillText("vA+vB=2c", xToPx(1), yToPx(t) - 8 > pad.t + 10 ? yToPx(t) - 8 : pad.t + 12);
+    if (t < MAXV) {
+      ctx.fillStyle = "#b45309";
+      ctx.save();
+      ctx.translate(xToPx((MAXV - t) * 0.55), yToPx(t + (MAXV - t) * 0.55) - 8);
+      ctx.rotate(-Math.atan2(H - pad.t - pad.b, W - pad.l - pad.r));
+      ctx.fillText("vA-vB=2c", 0, 0);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#9ca3af"; ctx.textAlign = "right";
+    ctx.fillText("vA=vB", xToPx(MAXV) - 4, yToPx(MAXV - 2.5));
+
+    // 現在の点
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.arc(xToPx(vb), yToPx(va), 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+    // ---- 利得の計算と verdict ----
+    const iA = va / 2 - c, iB = vb / 2 - c;              // 個別交渉の利得
+    const uPer = (va + vb) / 4 - c / 2;                  // 組合の1人当たり
+    const freeUnion = (va + vb >= t - 1e-9) && (va - vb <= t + 1e-9);
+    const compUnion = (va + vb >= t - 1e-9);
+
+    // 自由参加時の総余剰
+    let tsFree, freeDesc;
+    if (freeUnion) { tsFree = va + vb - 2 * c; freeDesc = "組合が成立"; }
+    else if (iA >= 0 && iB >= 0) { tsFree = va + vb - 4 * c; freeDesc = "全員が個別交渉"; }
+    else if (iA >= 0) { tsFree = va - 2 * c; freeDesc = "Aのみ個別交渉で働く"; }
+    else { tsFree = 0; freeDesc = "誰も働かない"; }
+    const tsComp = compUnion ? va + vb - 2 * c : (iA >= 0 ? va - 2 * c : 0);
+
+    oIa.textContent = iA >= 0 ? fmt(iA) : `${fmt(iA)}（不参加）`;
+    oIb.textContent = iB >= 0 ? fmt(iB) : `${fmt(iB)}（不参加）`;
+    oU.textContent = fmt(uPer);
+    oTsf.textContent = fmt(tsFree);
+    oTsc.textContent = fmt(tsComp);
+
+    if (freeUnion) {
+      v.className = "verdict good";
+      v.innerHTML = `<strong>自由参加でも組合が成立する領域。</strong>条件1（vA+vB=${va + vb} ≥ 2c=${t}）と条件2（vA−vB=${va - vb} ≤ 2c=${t}）を満たす。1人当たり <span class="ok">${fmt(uPer)}</span> は、Aの個別交渉 ${fmt(Math.max(iA, 0))} 以上。強制加入かどうかは結果に影響しない。`;
+    } else if (compUnion) {
+      v.className = "verdict";
+      v.innerHTML = `<strong>自由参加では組合は成立しない</strong>（vA−vB=${va - vb} &gt; 2c=${t}）：${freeDesc}（総余剰 ${fmt(tsFree)}）。<strong>強制加入なら組合が成立</strong>し、総余剰は <span class="ok">${fmt(tsComp)}</span> に増える。ただし A の利得は ${fmt(Math.max(iA, 0))} から <span class="ng">${fmt(uPer)}</span> に減り、<strong>不本意ながら</strong>参加することになる（外部機会ゼロよりはましなので）。`;
+    } else {
+      v.className = "verdict bad";
+      v.innerHTML = `<strong>取引なしの領域。</strong>vA+vB=${va + vb} &lt; 2c=${t} なので、組合の1人当たり利益は負（${fmt(uPer)}）で組合は成立せず、個別交渉でも A の取り分 ${fmt(iA)} が負なので誰も働かない。交渉費用 c が生産性に比べて大きすぎる。`;
+    }
+  }
+
+  function clampPoint(va, vb) {
+    va = Math.max(0, Math.min(MAXV, va));
+    vb = Math.max(0, Math.min(MAXV, vb));
+    if (va < vb) { const m = (va + vb) / 2; va = m; vb = m; }  // vA >= vB に射影
+    sVa.value = Math.round(va); sVb.value = Math.round(vb);
+  }
+
+  let dragging = false;
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true; canvas.setPointerCapture(e.pointerId); moveTo(e);
+  });
+  canvas.addEventListener("pointermove", e => { if (dragging) moveTo(e); });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+  function moveTo(e) {
+    const rect = canvas.getBoundingClientRect();
+    const { pxToX, pxToY } = canvas._conv;
+    clampPoint(pxToY(e.clientY - rect.top), pxToX(e.clientX - rect.left));
+    draw();
+  }
+
+  [sVa, sVb, sC].forEach(s => s.addEventListener("input", () => {
+    if (+sVa.value < +sVb.value) {
+      if (s === sVa) sVb.value = sVa.value; else sVa.value = sVb.value;
+    }
+    draw();
+  }));
+  window.addEventListener("resize", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
